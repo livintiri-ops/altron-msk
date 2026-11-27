@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ALTRON — Инженерная электрика, сантехника и отопление в Москве и МО</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #151f32;
+      --surface-light: #1e293b;
+      --border: #2d3b55;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(11, 17, 32, 0.96);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 0; gap: 16px; flex-wrap: wrap;
+    }
+    .logo { font-weight: 800; font-size: 20px; color: var(--text); text-decoration: none; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 20px; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; }
+    .nav-links a:hover { color: var(--accent); }
+    .phone { font-weight: 700; color: var(--text); text-decoration: none; font-size: 15px; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 22px; border-radius: 8px; font-weight: 600; font-size: 15px;
+      cursor: pointer; border: none; text-decoration: none; transition: 0.2s;
+    }
+    .btn-primary { background: var(--accent); color: #0b1120; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-wa { background: #22c55e; color: #052e16; width: 100%; }
+    .btn-wa:hover { background: #16a34a; }
+
+    .hero { padding: 56px 0 48px; }
+    .badge {
+      display: inline-block; padding: 6px 12px; border-radius: 999px;
+      background: rgba(245, 158, 11, 0.12); color: var(--accent);
+      font-size: 13px; font-weight: 600; margin-bottom: 18px;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.25fr 0.9fr; gap: 36px; align-items: start; }
+    h1 { font-size: clamp(28px, 4vw, 42px); line-height: 1.15; margin-bottom: 18px; }
+    .hero-sub { color: var(--muted); font-size: 17px; margin-bottom: 26px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 32px; }
+
+    .trust-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .trust-card {
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 14px; border-radius: 10px;
+    }
+    .trust-card strong { display: block; color: var(--accent); font-size: 15px; margin-bottom: 4px; }
+    .trust-card span { color: var(--muted); font-size: 13px; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 26px;
+    }
+    .card h3 { font-size: 20px; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+    .field input, .field select {
+      width: 100%; padding: 11px 14px; border-radius: 8px;
+      background: var(--bg); border: 1px solid var(--border);
+      color: var(--text); font-size: 15px;
+    }
+
+    section { padding: 56px 0; border-top: 1px solid var(--border); }
+    h2 { font-size: clamp(24px, 3vw, 32px); margin-bottom: 10px; }
+    .section-desc { color: var(--muted); margin-bottom: 28px; max-width: 720px; }
+
+    .calc-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 28px; }
+    .calc-result {
+      background: var(--surface-light); border: 1px solid var(--accent);
+      border-radius: 14px; padding: 26px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .price-big { font-size: 38px; font-weight: 800; color: var(--accent); margin: 10px 0; }
+
+    .price-banner {
+      background: linear-gradient(135deg, var(--surface) 0%, var(--surface-light) 100%);
+      border: 1px solid var(--accent);
+      border-radius: 16px;
+      padding: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .price-banner h3 { font-size: 24px; margin-bottom: 8px; }
+    .price-banner p { color: var(--muted); max-width: 620px; font-size: 15px; }
+
+    .docs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
+    .doc-item {
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 20px; border-radius: 12px; cursor: pointer; transition: 0.2s;
+    }
+    .doc-item:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .doc-item h4 { margin-bottom: 8px; color: var(--accent); }
+    .doc-item p { font-size: 14px; color: var(--muted); }
+
+    footer { background: #070b14; border-top: 1px solid var(--border); padding: 40px 0; font-size: 13px; color: var(--muted); }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; }
+
+    @media (max-width: 860px) {
+      .hero-grid, .calc-grid, .footer-grid, .trust-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head> <script src="main.js"></script>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="index.html" class="logo"><span>ALTRON</span> | Инженерные системы</a>
+        <nav class="nav-links">
+      <a href="#calculator">Калькулятор</a>
+      <a href="price.html">Прайс-лист 2026</a>
+      <a href="standards.html">Стандарты и акты</a>
+      <a href="requisites.html">Реквизиты</a>
+    </nav>
+
+    <div>
+      <a href="tel:+79197695403" class="phone">+7 (919) 769-54-03</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ПЕРВЫЙ ЭКРАН -->
+  <section class="hero" style="border-top:none;">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge">ALTRON • Официальный договор • Без НДС  • Гарантия до 60 мес.</div>
+        <h1>Инженерная электрика, сантехника и отопление под ключ в Москве и МО</h1>
+        <p class="hero-sub">
+          Монтаж в новостройках и коттеджах строго по дизайн-проекту, ПУЭ и СП. Бескоробочная разводка по потолку,
+          сборка силовых и LED-щитов, узлы ввода на сшитом полиэтилене (PEX) с опрессовкой под официальные акты.
+        </p>
+        <div class="hero-actions">
+          <a href="#calculator" class="btn btn-primary">Рассчитать стоимость</a>
+          <a href="price.html" class="btn btn-outline">Открыть прайс-лист ALTRON →</a>
+        </div>
+        <div class="trust-grid">
+          <div class="trust-card">
+            <strong>100% ПУЭ / СП</strong>
+            <span>Пожарная и гидробезопасность</span>
+          </div>
+          <div class="trust-card">
+            <strong>Официальный договор </strong>
+            <span>Фиксированные расценки и гарантия</span>
+          </div>
+          <div class="trust-card">
+            <strong>Фотоотчет</strong>
+            <span>Всех скрытых трасс до стяжки</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ФОРМА ЗАЯВКИ -->
+      <div class="card">
+        <h3>Бесплатный аудит проекта и расчет сметы</h3>
+        <p>Отправьте план квартиры или дизайн-проект — подготовим локальный сметный расчет с фиксированными расценками.</p>
+        <form id="lead-form">
+          <div class="field">
+            <label>Ваше имя</label>
+            <input type="text" id="lead-name" placeholder="Например, Алексей" required>
+          </div>
+          <div class="field">
+            <label>Адрес или ЖК (Москва / МО)</label>
+            <input type="text" id="lead-address" placeholder="ЖК Скандинавия, 68 м²" required>
+          </div>
+          <div class="field">
+            <label>Какие работы интересуют</label>
+            <select id="lead-work">
+              <option value="Комплекс: электрика + сантехника">Комплекс: электрика + сантехника</option>
+              <option value="Электромонтажные работы">Электромонтажные работы</option>
+              <option value="Сантехника и отопление">Сантехника и отопление</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-wa">Отправить заявку в WhatsApp</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- КАЛЬКУЛЯТОР -->
+  <section id="calculator">
+    <div class="container">
+      <h2>Онлайн-калькулятор предварительной сметы</h2>
+      <p class="section-desc">Расчет предварительной стоимости монтажных работ (Без НДС, УСН). Материалы и оборудование оплачиваются отдельно.</p>
+      <div class="calc-grid">
+        <div class="card">
+          <div class="field">
+            <label>Комплекс работ (п. 1.1 Договора)</label>
+            <select id="calc-type">
+              <option value="complex">Комплекс: электрика + сантехника и отопление</option>
+              <option value="electro">Только электромонтажные работы</option>
+              <option value="plumbing">Только сантехника и отопление</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Площадь объекта, м²</label>
+            <input type="number" id="calc-area" value="60" min="15" max="1000">
+          </div>
+          <div class="field">
+            <label>Количество санузлов / стояков</label>
+            <input type="number" id="calc-wet" value="1" min="1" max="10">
+          </div>
+        </div>
+
+
+           <div class="calc-result">
+  <div>
+    <span style="font-size:13px; color:var(--muted);">Предварительная стоимость работ:</span>
+    <div class="price-big" id="calc-total">325 000 ₽</div>
+    <span style="font-size:12px; color:var(--muted);">Допустимое отклонение по договору ±10% без допсоглашения</span>
+  </div>
+  <button type="button" id="send-calc-wa" class="btn btn-primary" style="width:100%; margin-top:20px;">Закрепить расчет в WhatsApp</button>
+</div>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Прайс-лист ALTRON на 2026 г. — Электромонтажные и сантехнические работы</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #151f32;
+      --surface-light: #1e293b;
+      --border: #2d3b55;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+    header { position: sticky; top: 0; z-index: 100; background: rgba(11, 17, 32, 0.98); border-bottom: 1px solid var(--border); }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; gap: 16px; flex-wrap: wrap; }
+    .logo { font-weight: 800; font-size: 20px; color: var(--text); text-decoration: none; }
+    .logo span { color: var(--accent); }
+    .nav-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .back-link { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 14px; padding: 8px 14px; border: 1px solid var(--border); border-radius: 8px; }
+    .phone { font-weight: 700; color: var(--text); text-decoration: none; font-size: 15px; }
+
+    .sec-bar { background: #11192a; border-bottom: 1px solid var(--border); padding: 10px 0; }
+    .sec-nav { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab-btn {
+      padding: 8px 14px; border-radius: 6px; background: var(--surface);
+      border: 1px solid var(--border); color: var(--text); font-size: 13px;
+      cursor: pointer; font-weight: 500; transition: 0.2s;
+    }
+    .tab-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .tab-btn.active { background: var(--accent); color: #0b1120; border-color: var(--accent); font-weight: 700; }
+
+    .page-head { padding: 32px 0 18px; }
+    .badge { display: inline-block; padding: 5px 12px; border-radius: 999px; background: rgba(245, 158, 11, 0.12); color: var(--accent); font-size: 13px; font-weight: 600; margin-bottom: 12px; border: 1px solid rgba(245, 158, 11, 0.3); }
+    h1 { font-size: clamp(24px, 3.5vw, 36px); margin-bottom: 10px; }
+    .sub { color: var(--muted); font-size: 15px; }
+
+    .toolbar { display: flex; gap: 12px; flex-wrap: wrap; margin: 18px 0 26px; align-items: center; justify-content: space-between; }
+    .search-input { padding: 10px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); min-width: 300px; font-size: 14px; }
+    .search-input:focus { outline: none; border-color: var(--accent); }
+    .btn { padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 14px; cursor: pointer; border: none; text-decoration: none; display: inline-block; }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn-wa { background: #22c55e; color: #052e16; }
+
+    .price-section { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 28px; }
+    .section-header { background: var(--surface-light); color: var(--accent); font-weight: 700; font-size: 15px; padding: 14px 16px; border-bottom: 1px solid var(--border); }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border); font-size: 14px; }
+    th { background: #11192a; color: var(--muted); font-size: 12px; text-transform: uppercase; }
+    tr:hover td { background: rgba(255, 255, 255, 0.025); }
+    tr:last-child td { border-bottom: none; }
+    .col-num { width: 55px; color: var(--muted); }
+    .col-unit { width: 95px; color: var(--muted); white-space: nowrap; }
+    .col-price { width: 145px; font-weight: 700; color: var(--accent); white-space: nowrap; }
+
+    .note-box { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 10px; padding: 18px 20px; margin-bottom: 40px; font-size: 14px; color: var(--muted); }
+    footer { background: #070b14; border-top: 1px solid var(--border); padding: 32px 0; font-size: 13px; color: var(--muted); }
+    .footer-grid { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="index.html" class="logo"><span>ALTRON</span> | Инженерные системы</a>
+    <div class="nav-actions">
+      <a href="index.html" class="back-link">← На главную</a>
+      <a href="tel:+79197695403" class="phone">+7 (919) 769-54-03</a>
+    </div>
+  </div>
+  <div class="sec-bar">
+    <div class="container sec-nav" id="section-tabs">
+      <button type="button" class="tab-btn active" data-sec="all">Все 6 разделов</button>
+      <button type="button" class="tab-btn" data-sec="1">1. Черновая электрика</button>
+      <button type="button" class="tab-btn" data-sec="2">2. Электрощиты</button>
+      <button type="button" class="tab-btn" data-sec="3">3. Чистовая электрика</button>
+      <button type="button" class="tab-btn" data-sec="4">4. Черновая сантехника</button>
+      <button type="button" class="tab-btn" data-sec="5">5. Отопление</button>
+      <button type="button" class="tab-btn" data-sec="6">6. Чистовая сантехника</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="page-head">
+    <div class="badge">Москва и Московская область • Актуальные расценки на 2026 г.</div>
+    <h1>Прайс-лист на электромонтажные и сантехнические работы</h1>
+    <p class="sub">Исполнитель: Индивидуальный предприниматель Ливинтир Иван | ОГРНИП: 326774600503141 | ИНН: 501823416465 | УСН (Без НДС)</p>
+  </div>
+
+  <div class="toolbar">
+    <input type="text" id="price-search" class="search-input" placeholder="Поиск по 89 позициям прайса...">
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <button type="button" id="print-btn" class="btn btn-outline">Печать / PDF</button>
+      <a href="https://wa.me" target="_blank" class="btn btn-wa">Заказать расчет сметы в WhatsApp</a>
+    </div>
+  </div>
+
+  <div id="price-container"></div>
+
+  <div class="note-box">
+    <strong>Примечание:</strong> Указаны базовые расценки на выполнение работ без учета стоимости материалов и оборудования (НДС не облагается, УСН).
+    Окончательная стоимость определяется по результатам осмотра объекта и фиксируется в Смете (Приложение № 1 к Договору подряда).
+  </div>
+</main>
+
+<footer>
+  <div class="container footer-grid">
+    <div><strong style="color:var(--text);">ИП Ливинтир Иван (ALTRON)</strong> • ИНН: 501823416465 • ОГРНИП: 326774600503141</div>
+    <div>Тел. / WhatsApp / Telegram: <a href="tel:+79197695403" style="color:var(--accent);">+7 (919) 769-54-03</a> • ALTRON.MSK@yandex.ru</div>
+  </div>
+</footer>
+
+<script src="price.js"></script>
+</body>
+</html>
