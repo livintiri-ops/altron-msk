@@ -185,25 +185,35 @@
       <div class="card">
         <h3>Бесплатный аудит проекта и расчет сметы</h3>
         <p>Отправьте план квартиры или дизайн-проект — подготовим локальный сметный расчет с фиксированными расценками.</p>
-        <form id="lead-form">
+                <form id="lead-form">
+          <input type="hidden" name="access_key" value="c638bbaf-3e09-49a8-9d8e-5cd6ac23eef4">
+          <input type="hidden" name="subject" value="Новая заявка с сайта ALTRON">
+          <input type="hidden" name="from_name" value="Сайт ALTRON">
+
           <div class="field">
             <label>Ваше имя</label>
-            <input type="text" id="lead-name" placeholder="Например, Алексей" required>
+            <input type="text" name="name" id="lead-name" placeholder="Например, Алексей" required>
+          </div>
+          <div class="field">
+            <label>Телефон или мессенджер для связи</label>
+            <input type="tel" name="phone" id="lead-phone" placeholder="+7 (999) 000-00-00" required>
           </div>
           <div class="field">
             <label>Адрес или ЖК (Москва / МО)</label>
-            <input type="text" id="lead-address" placeholder="ЖК Скандинавия, 68 м²" required>
+            <input type="text" name="address" id="lead-address" placeholder="ЖК Скандинавия, 68 м²" required>
           </div>
           <div class="field">
             <label>Какие работы интересуют</label>
-            <select id="lead-work">
+            <select name="work" id="lead-work">
               <option value="Комплекс: электрика + сантехника">Комплекс: электрика + сантехника</option>
               <option value="Электромонтажные работы">Электромонтажные работы</option>
               <option value="Сантехника и отопление">Сантехника и отопление</option>
             </select>
           </div>
-          <button type="submit" class="btn btn-wa">Отправить заявку в WhatsApp</button>
+          <button type="submit" id="lead-submit-btn" class="btn btn-primary" style="width:100%;">Отправить заявку на расчет</button>
+          <p id="lead-status" style="margin-top:12px; font-size:14px; text-align:center; display:none;"></p>
         </form>
+
       </div>
     </div>
   </section>
