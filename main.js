@@ -1,85 +1,144 @@
-var RATES = {
-  electroPerSqm: 2800,
-  plumbingPerSqm: 2200,
-  wetZoneBonus: 25000
-};
+var GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzj1cSQyKrhClK960uuKxZVd8CveH_X2ZY5-ZvHDyWhiJTWJ6ByjUJu_EZjaAkzE1TuYA/exec';
 
-var currentTotal = 325000;
+function getCalcData() {
+  var typeEl = document.getElementById('calc-type');
+  var areaEl = document.getElementById('calc-area');
+  var wetEl = document.getElementById('calc-wet');
+  var totalEl = document.getElementById('calc-total');
 
-function formatRub(num) {
-  return String(num).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
-}
-
-function recalculate() {
-  var calcType = document.getElementById('calc-type');
-  var calcArea = document.getElementById('calc-area');
-  var calcWet = document.getElementById('calc-wet');
-  var calcTotalEl = document.getElementById('calc-total');
-  if (!calcType || !calcArea || !calcWet || !calcTotalEl) return;
-
-  var area = parseFloat(calcArea.value) || 0;
-  var wet = parseFloat(calcWet.value) || 0;
-  var type = calcType.value;
+  var type = typeEl ? typeEl.value : 'complex';
+  var area = areaEl ? (parseFloat(areaEl.value) || 0) : 60;
+  var wet = wetEl ? (parseFloat(wetEl.value) || 0) : 1;
 
   var sum = 0;
   if (type === 'electro') {
-    sum = area * RATES.electroPerSqm;
+    sum = area * 2800;
   } else if (type === 'plumbing') {
-    sum = area * RATES.plumbingPerSqm + wet * RATES.wetZoneBonus;
+    sum = area * 2200 + wet * 25000;
   } else {
-    sum = area * (RATES.electroPerSqm + RATES.plumbingPerSqm) + wet * RATES.wetZoneBonus;
+    sum = area * 5000 + wet * 25000;
   }
 
-  currentTotal = Math.round(sum / 500) * 500;
-  calcTotalEl.textContent = formatRub(currentTotal);
+  var total = Math.round(sum / 500) * 500;
+  var formatted = String(total).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
+
+  if (totalEl) {
+    totalEl.textContent = formatted;
+  }
+
+  return {
+    typeText: typeEl ? typeEl.options[typeEl.selectedIndex].text : '',
+    area: area,
+    wet: wet,
+    formatted: formatted
+  };
 }
 
-document.addEventListener('input', function (e) {
-  if (e.target.id === 'calc-area' || e.target.id === 'calc-wet') recalculate();
-});
-
-document.addEventListener('change', function (e) {
-  if (e.target.id === 'calc-type' || e.target.id === 'calc-area' || e.target.id === 'calc-wet') recalculate();
-});
-
-document.addEventListener('click', function (e) {
-  // Открытие окна с Яндекс Формой из калькулятора
-  if (e.target.closest('#open-calc-yaform')) {
-    recalculate();
-    var modal = document.getElementById('calc-ya-modal');
-    var summaryEl = document.getElementById('calc-modal-summary');
-    var calcType = document.getElementById('calc-type');
-    var calcArea = document.getElementById('calc-area');
-    var calcWet = document.getElementById('calc-wet');
-
-    if (summaryEl && calcType) {
-      var typeText = calcType.options[calcType.selectedIndex].text;
-      summaryEl.textContent = 'Ваш расчет: ' + typeText + ' • ' + (calcArea ? calcArea.value : 0) + ' м² • Санузлов: ' + (calcWet ? calcWet.value : 0) + ' • Предварительно: ' + formatRub(currentTotal);
+function sendToGoogle(payload, btn, statusEl, onDone) {
+  if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.indexOf('http') !== 0) {
+    if (statusEl) {
+      statusEl.style.display = 'block';
+      statusEl.style.color = '#f59e0b';
+      statusEl.textContent = 'Сначала вставьте ссылку Google Apps Script в файл main.js';
     }
-    if (modal) modal.style.display = 'flex';
+    return;
   }
 
-  // Закрытие окна
-  var modal = document.getElementById('calc-ya-modal');
-  if (e.target.closest('#close-calc-yaform') || (modal && e.target === modal)) {
-    if (modal) modal.style.display = 'none';
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = 'Отправка...';
   }
 
-  // Плавный скролл по якорям
-  var link = e.target.closest('a[href^="#"]');
-  if (link) {
-    var targetId = link.getAttribute('href');
-    if (targetId && targetId !== '#') {
-      var targetSection = document.querySelector(targetId);
-      if (targetSection) {
-        e.preventDefault();
-        var header = document.querySelector('header');
-        var headerHeight = header ? header.offsetHeight : 0;
-        var topPos = targetSection.getBoundingClientRect().top + window.pageYOffset - headerHeight - 10;
-        window.scrollTo({ top: topPos, behavior: 'smooth' });
+  fetch(GOOGLE_SCRIPT_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(payload)
+  })
+    .then(function () {
+      if (statusEl) {
+        statusEl.style.display = 'block';
+        statusEl.style.color = '#22c55e';
+        statusEl.textContent = '✓ Заявка отправлена! Инженер свяжется с вами.';
       }
-    }
+      if (onDone) onDone();
+    })
+    .catch(function () {
+      if (statusEl) {
+        statusEl.style.display = 'block';
+        statusEl.style.color = '#ef4444';
+        statusEl.textContent = 'Ошибка сети. Позвоните: +7 (919) 769-54-03';
+      }
+    })
+    .finally(function () {
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = btn.id === 'lead-submit-btn' ? 'Отправить заявку на расчет' : 'Отправить расчет инженеру';
+      }
+    });
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  getCalcData();
+
+  var typeEl = document.getElementById('calc-type');
+  var areaEl = document.getElementById('calc-area');
+  var wetEl = document.getElementById('calc-wet');
+
+  if (typeEl) typeEl.addEventListener('change', getCalcData);
+  if (areaEl) areaEl.addEventListener('input', getCalcData);
+  if (wetEl) wetEl.addEventListener('input', getCalcData);
+
+  var leadForm = document.getElementById('lead-form');
+  if (leadForm) {
+    leadForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = document.getElementById('lead-name').value.trim();
+      var phone = document.getElementById('lead-phone').value.trim();
+      var address = document.getElementById('lead-address').value.trim();
+      var work = document.getElementById('lead-work').value;
+
+      sendToGoogle({
+        type: 'Заявка с первого экрана',
+        name: name,
+        phone: phone,
+        details: 'Объект: ' + address + ' | Работы: ' + work
+      }, document.getElementById('lead-submit-btn'), document.getElementById('lead-status'), function () {
+        leadForm.reset();
+      });
+    });
+  }
+
+  var calcBtn = document.getElementById('send-calc-email');
+  if (calcBtn) {
+    calcBtn.addEventListener('click', function () {
+      var data = getCalcData();
+      var nameInput = document.getElementById('calc-client-name');
+      var phoneInput = document.getElementById('calc-client-phone');
+      var statusEl = document.getElementById('calc-status');
+
+      var phone = phoneInput ? phoneInput.value.trim() : '';
+      var name = nameInput && nameInput.value.trim() ? nameInput.value.trim() : 'Не указано';
+
+      if (!phone) {
+        if (statusEl) {
+          statusEl.style.display = 'block';
+          statusEl.style.color = '#ef4444';
+          statusEl.textContent = 'Укажите телефон для связи.';
+        }
+        if (phoneInput) phoneInput.focus();
+        return;
+      }
+
+      sendToGoogle({
+        type: 'Расчет с калькулятора',
+        name: name,
+        phone: phone,
+        details: data.typeText + ' | ' + data.area + ' м² | Санузлов: ' + data.wet + ' | Смета: ' + data.formatted
+      }, calcBtn, statusEl, function () {
+        if (nameInput) nameInput.value = '';
+        if (phoneInput) phoneInput.value = '';
+      });
+    });
   }
 });
-
-recalculate();

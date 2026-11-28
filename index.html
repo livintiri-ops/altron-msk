@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ALTRON — Инженерная электрика, сантехника и отопление в Москве и МО</title>
+  <meta name="description" content="Инженерный электромонтаж, сантехника и отопление под ключ в Москве и Московской области. Официальный договор с ИП, опрессовка, акты, гарантия 24 месяца.">
   <style>
     :root {
       --bg: #0b1120;
@@ -88,6 +89,7 @@
       background: var(--bg); border: 1px solid var(--border);
       color: var(--text); font-size: 15px;
     }
+    .field input:focus, .field select:focus { outline: none; border-color: var(--accent); }
 
     section { padding: 56px 0; border-top: 1px solid var(--border); }
     h2 { font-size: clamp(24px, 3vw, 32px); margin-bottom: 10px; }
@@ -117,7 +119,7 @@
     .docs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
     .doc-item {
       background: var(--surface); border: 1px solid var(--border);
-      padding: 20px; border-radius: 12px; cursor: pointer; transition: 0.2s;
+      padding: 20px; border-radius: 12px; text-decoration: none; color: inherit; display: block; transition: 0.2s;
     }
     .doc-item:hover { border-color: var(--accent); transform: translateY(-2px); }
     .doc-item h4 { margin-bottom: 8px; color: var(--accent); }
@@ -130,33 +132,19 @@
       .hero-grid, .calc-grid, .footer-grid, .trust-grid { grid-template-columns: 1fr; }
     }
   </style>
-  <div id="calc-ya-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); z-index:999; align-items:center; justify-content:center; padding:20px;">
-  <div style="background:var(--surface); border:1px solid var(--accent); border-radius:14px; max-width:560px; width:100%; padding:22px; position:relative; max-height:90vh; overflow-y:auto;">
-    <button type="button" id="close-calc-yaform" style="position:absolute; top:10px; right:16px; background:none; border:none; color:var(--muted); font-size:28px; cursor:pointer;">×</button>
-    <h3 style="color:var(--accent); margin-bottom:6px; padding-right:24px;">Отправка расчета инженеру</h3>
-    <p id="calc-modal-summary" style="color:var(--text); font-size:13px; background:var(--bg); padding:10px 12px; border-radius:8px; border:1px solid var(--border); margin-bottom:12px;"></p>
-    <div style="background:#ffffff; border-radius:10px; overflow:hidden; padding:6px;">
-      <iframe src="https://forms.yandex.ru/cloud/6b0a1a38aeb352c8c071fc23?iframe=1" frameborder="0" style="width:100%; min-height:430px; border:none; display:block;"></iframe>
-    </div>
-  </div>
-</div>
-
-</head> <script src="main.js"></script>
-
-
-
+</head>
+<script src="main.js?v=2"></script>
 <body>
 
 <header>
   <div class="container nav">
     <a href="index.html" class="logo"><span>ALTRON</span> | Инженерные системы</a>
-        <nav class="nav-links">
+    <nav class="nav-links">
       <a href="#calculator">Калькулятор</a>
       <a href="price.html">Прайс-лист 2026</a>
       <a href="standards.html">Стандарты и акты</a>
       <a href="requisites.html">Реквизиты</a>
     </nav>
-
     <div>
       <a href="tel:+79197695403" class="phone">+7 (919) 769-54-03</a>
     </div>
@@ -168,7 +156,7 @@
   <section class="hero" style="border-top:none;">
     <div class="container hero-grid">
       <div>
-        <div class="badge">ALTRON • Официальный договор • Без НДС  • Гарантия до 60 мес.</div>
+        <div class="badge">ALTRON • Официальный договор с ИП • Без НДС (УСН) • Гарантия 24 мес.</div>
         <h1>Инженерная электрика, сантехника и отопление под ключ в Москве и МО</h1>
         <p class="hero-sub">
           Монтаж в новостройках и коттеджах строго по дизайн-проекту, ПУЭ и СП. Бескоробочная разводка по потолку,
@@ -184,7 +172,7 @@
             <span>Пожарная и гидробезопасность</span>
           </div>
           <div class="trust-card">
-            <strong>Официальный договор </strong>
+            <strong>Договор с ИП</strong>
             <span>Фиксированные расценки и гарантия</span>
           </div>
           <div class="trust-card">
@@ -194,29 +182,40 @@
         </div>
       </div>
 
-      <!-- ФОРМА ЗАЯВКИ -->
-      
-        <div class="card">
-  <h3>Бесплатный аудит проекта и расчет сметы</h3>
-        <p>Отправьте план квартиры или дизайн-проект — подготовим локальный сметный расчет с фиксированными расценками.</p>
-               <div class="card" style="padding: 20px;">
-        <h3 style="margin-bottom: 6px;">Бесплатный аудит проекта и расчет сметы</h3>
-        <p style="margin-bottom: 14px;">Заполните форму — подготовим локальный сметный расчет с фиксированными расценками.</p>
-        <div style="background: #ffffff; border-radius: 10px; overflow: hidden; padding: 6px;">
-          <script src="https://forms.yandex.ru/_static/embed.js"></script>
-          <iframe src="https://forms.yandex.ru/cloud/6b0a1a38aeb352c8c071fc23?iframe=1" frameborder="0" name="ya-form-6b0a1a38aeb352c8c071fc23" style="width: 100%; min-height: 440px; border: none; display: block;"></iframe>
-        </div>
-      </div>
-
-       </div>
-       
-
-
+      <!-- РОДНАЯ ТЁМНАЯ ФОРМА ЗАЯВКИ -->
+      <div class="card">
+        <h3>Бесплатный аудит проекта и расчет сметы</h3>
+        <p>Оставьте контакты и адрес объекта — подготовим локальный сметный расчет с фиксированными расценками.</p>
+        <form id="lead-form">
+          <div class="field">
+            <label>Ваше имя</label>
+            <input type="text" id="lead-name" placeholder="Например, Алексей" required>
+          </div>
+          <div class="field">
+            <label>Телефон для связи</label>
+            <input type="tel" id="lead-phone" placeholder="+7 (999) 000-00-00" required>
+          </div>
+          <div class="field">
+            <label>Адрес или ЖК (Москва / МО)</label>
+            <input type="text" id="lead-address" placeholder="ЖК Скандинавия, 68 м²" required>
+          </div>
+          <div class="field">
+            <label>Какие работы интересуют</label>
+            <select id="lead-work">
+              <option value="Комплекс: электрика + сантехника">Комплекс: электрика + сантехника</option>
+              <option value="Электромонтажные работы">Электромонтажные работы</option>
+              <option value="Сантехника и отопление">Сантехника и отопление</option>
+            </select>
+          </div>
+          <button type="submit" id="lead-submit-btn" class="btn btn-primary" style="width:100%;">Отправить заявку на расчет</button>
+          <p id="lead-status" style="margin-top:12px; font-size:14px; text-align:center; display:none;"></p>
+        </form>
       </div>
     </div>
   </section>
 
   <!-- КАЛЬКУЛЯТОР -->
+   <!-- КАЛЬКУЛЯТОР -->
   <section id="calculator">
     <div class="container">
       <h2>Онлайн-калькулятор предварительной сметы</h2>
@@ -241,13 +240,25 @@
           </div>
         </div>
 
-             <div class="calc-result">
+        <div class="calc-result">
           <div>
             <span style="font-size:13px; color:var(--muted);">Предварительная стоимость работ:</span>
             <div class="price-big" id="calc-total">325 000 ₽</div>
-            <p style="font-size:13px; color:var(--muted); margin-top:8px;">
-              Точная сумма фиксируется в локальной смете после изучения планировки или выезда инженера на объект.
+            <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">
+              Оставьте контакт — отправим подробную смету и зафиксируем расценки.
             </p>
+            <div class="field" style="margin-bottom:10px;">
+              <input type="text" id="calc-client-name" placeholder="Ваше имя">
+            </div>
+            <div class="field" style="margin-bottom:12px;">
+              <input type="tel" id="calc-client-phone" placeholder="Телефон или мессенджер">
+            </div>
           </div>
-          <button type="button" id="open-calc-yaform" class="btn btn-primary" style="width:100%; margin-top:20px;">Отправить расчет инженеру</button>
+          <div>
+            <button type="button" id="send-calc-email" class="btn btn-primary" style="width:100%;">Отправить расчет инженеру</button>
+            <p id="calc-status" style="margin-top:10px; font-size:13px; text-align:center; display:none;"></p>
+          </div>
         </div>
+      </div>
+    </div>
+  </section>
