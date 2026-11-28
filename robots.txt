@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Host: https://altron-msk.pro
+Sitemap: https://altron-msk.pro/sitemap.xml
