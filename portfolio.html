@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Объекты и ЖК — Портфолио ALTRON (Москва и МО)</title>
+  <meta name="description" content="Фотоотчеты выполненных инженерных работ ALTRON по жилым комплексам Москвы и Московской области: электромонтаж, сборка щитов, сантехника и отопление.">
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #151f32;
+      --surface-light: #1e293b;
+      --border: #2d3b55;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+    header { position: sticky; top: 0; z-index: 100; background: rgba(11, 17, 32, 0.98); border-bottom: 1px solid var(--border); }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; gap: 16px; flex-wrap: wrap; }
+    .logo { font-weight: 800; font-size: 20px; color: var(--text); text-decoration: none; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .phone { font-weight: 700; color: var(--text); text-decoration: none; font-size: 15px; }
+
+    .page-head { padding: 40px 0 24px; }
+    .badge { display: inline-block; padding: 5px 12px; border-radius: 999px; background: rgba(245, 158, 11, 0.12); color: var(--accent); font-size: 13px; font-weight: 600; margin-bottom: 12px; border: 1px solid rgba(245, 158, 11, 0.3); }
+    h1 { font-size: clamp(26px, 3.5vw, 38px); margin-bottom: 10px; }
+    .sub { color: var(--muted); max-width: 780px; font-size: 15px; }
+
+    .jk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 24px; margin: 28px 0 48px; }
+    .jk-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; overflow: hidden; cursor: pointer; transition: 0.25s;
+      display: flex; flex-direction: column;
+    }
+    .jk-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+    .jk-cover { position: relative; width: 100%; height: 230px; background: var(--surface-light); overflow: hidden; }
+    .jk-cover img { width: 100%; height: 100%; object-fit: cover; transition: 0.35s; }
+    .jk-card:hover .jk-cover img { transform: scale(1.04); }
+    .photo-count {
+      position: absolute; bottom: 12px; right: 12px;
+      background: rgba(11, 17, 32, 0.88); color: var(--accent);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    }
+    .jk-body { padding: 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .jk-loc { color: var(--accent); font-size: 12px; font-weight: 700; text-transform: uppercase; margin-bottom: 6px; }
+    .jk-body h3 { font-size: 20px; margin-bottom: 8px; }
+    .jk-body p { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
+    .jk-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 12px; border-top: 1px solid var(--border); font-size: 13px;
+    }
+
+    .jk-modal {
+      display: none; position: fixed; inset: 0; background: rgba(7, 11, 20, 0.92);
+      z-index: 999; align-items: center; justify-content: center; padding: 16px; overflow-y: auto;
+    }
+    .jk-modal-box {
+      background: var(--surface); border: 1px solid var(--accent); border-radius: 16px;
+      max-width: 960px; width: 100%; padding: 26px; position: relative; max-height: 92vh; overflow-y: auto;
+    }
+    .close-btn {
+      position: absolute; top: 14px; right: 18px; background: none; border: none;
+      color: var(--muted); font-size: 30px; cursor: pointer; line-height: 1;
+    }
+    .close-btn:hover { color: var(--accent); }
+
+    .gallery-stage {
+      position: relative; background: #070b14; border-radius: 12px; border: 1px solid var(--border);
+      height: 440px; display: flex; align-items: center; justify-content: center; overflow: hidden; margin: 16px 0 12px;
+    }
+    .gallery-stage img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .nav-arrow {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      background: rgba(11, 17, 32, 0.85); color: var(--text); border: 1px solid var(--border);
+      width: 42px; height: 42px; border-radius: 50%; font-size: 20px; cursor: pointer;
+    }
+    .nav-arrow:hover { border-color: var(--accent); color: var(--accent); }
+    .prev-arrow { left: 12px; }
+    .next-arrow { right: 12px; }
+
+    .thumbs-row { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 16px; }
+    .thumb {
+      width: 78px; height: 56px; border-radius: 6px; object-fit: cover; cursor: pointer;
+      border: 2px solid transparent; opacity: 0.65; flex-shrink: 0;
+    }
+    .thumb.active { border-color: var(--accent); opacity: 1; }
+
+    .work-specs {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+      padding: 16px; display: grid; grid-template-columns: 1.4fr 0.8fr; gap: 16px; align-items: center;
+    }
+    .btn {
+      padding: 12px 20px; border-radius: 8px; font-weight: 600; font-size: 14px;
+      text-decoration: none; display: inline-block; background: var(--accent); color: #0b1120; text-align: center;
+    }
+
+    footer { background: #070b14; border-top: 1px solid var(--border); padding: 32px 0; font-size: 13px; color: var(--muted); }
+    .footer-grid { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+
+    @media (max-width: 760px) {
+      .gallery-stage { height: 270px; }
+      .work-specs { grid-template-columns: 1fr; }
+    }
+  </style> 
+  <link rel="stylesheet" href="mobile.css">
+
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="index.html" class="logo"><span>ALTRON</span> | Инженерные системы</a>
+    <nav class="nav-links">
+      <a href="index.html">Главная</a>
+      <a href="price.html">Прайс-лист 2026</a>
+      <a href="portfolio.html" class="active">Наши работы</a>
+      <a href="standards.html">Стандарты и акты</a>
+      <a href="requisites.html">Реквизиты</a>
+    </nav>
+    <a href="tel:+79197695403" class="phone">+7 (919) 769-54-03</a>
+  </div>
+</header>
+
+<main class="container">
+  <div class="page-head">
+    <div class="badge">Портфолио объектов • Москва и Московская область</div>
+    <h1>Выполненные объекты по жилым комплексам</h1>
+    <p class="sub">
+      Нажмите на любой жилой комплекс, чтобы открыть подробный фотоотчет: сборка электрощитов, трассы по потолку,
+      коллекторные узлы ввода воды и лучевая разводка отопления.
+    </p>
+  </div>
+
+  <div class="jk-grid" id="jk-grid"></div>
+</main>
+
+<div class="jk-modal" id="jk-modal">
+  <div class="jk-modal-box">
+    <button type="button" class="close-btn" id="close-jk-modal">×</button>
+    <div class="jk-loc" id="modal-jk-loc"></div>
+    <h2 id="modal-jk-title" style="font-size:24px; margin-bottom:4px;"></h2>
+    <p id="modal-photo-caption" style="color:var(--accent); font-size:14px; font-weight:500;"></p>
+
+    <div class="gallery-stage">
+      <button type="button" class="nav-arrow prev-arrow" id="prev-photo">‹</button>
+      <img id="stage-img" src="" alt="">
+      <button type="button" class="nav-arrow next-arrow" id="next-photo">›</button>
+    </div>
+
+    <div class="thumbs-row" id="thumbs-row"></div>
+
+    <div class="work-specs">
+      <div>
+        <strong style="display:block; margin-bottom:6px; font-size:15px;">Выполненные работы на объекте:</strong>
+        <p id="modal-jk-desc" style="color:var(--muted); font-size:14px;"></p>
+      </div>
+      <div>
+        <a href="index.html#calculator" class="btn" style="width:100%;">Рассчитать похожий объект →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="container footer-grid">
+    <div><strong style="color:var(--text);">ИП Ливинтир Иван (ALTRON)</strong> • ИНН: 501823416465 • ОГРНИП: 326774600503141</div>
+    <div>Тел.: <a href="tel:+79197695403" style="color:var(--accent);">+7 (919) 769-54-03</a> • ALTRON.MSK@yandex.ru</div>
+  </div>
+</footer>
+
+<script src="portfolio.js"></script>
+</body>
+</html>

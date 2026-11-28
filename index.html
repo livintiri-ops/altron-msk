@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ALTRON — Инженерная электрика, сантехника и отопление в Москве и МО</title>
-  <meta name="description" content="Инженерный электромонтаж, сантехника и отопление под ключ в Москве и Московской области. Официальный договор с ИП, опрессовка, акты, гарантия 24 месяца.">
+  <meta name="description" content="Инженерный электромонтаж, сантехника и отопление под ключ в Москве и Московской области (Мытищи, Королёв, Пушкино). Официальный договор с ИП, опрессовка, акты, гарантия 24 месяца.">
   <style>
     :root {
       --bg: #0b1120;
@@ -39,9 +39,9 @@
     }
     .logo { font-weight: 800; font-size: 20px; color: var(--text); text-decoration: none; }
     .logo span { color: var(--accent); }
-    .nav-links { display: flex; gap: 20px; flex-wrap: wrap; }
+    .nav-links { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
     .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; }
-    .nav-links a:hover { color: var(--accent); }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
     .phone { font-weight: 700; color: var(--text); text-decoration: none; font-size: 15px; }
 
     .btn {
@@ -53,8 +53,6 @@
     .btn-primary:hover { background: var(--accent-hover); }
     .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
     .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
-    .btn-wa { background: #22c55e; color: #052e16; width: 100%; }
-    .btn-wa:hover { background: #16a34a; }
 
     .hero { padding: 56px 0 48px; }
     .badge {
@@ -132,8 +130,15 @@
       .hero-grid, .calc-grid, .footer-grid, .trust-grid { grid-template-columns: 1fr; }
     }
   </style>
+  <link rel="stylesheet" href="mobile.css">
+
 </head>
 <script src="main.js?v=2"></script>
+<div class="mobile-bottom-bar">
+  <a href="tel:+79197695403" class="mob-call">Позвонить</a>
+  <a href="index.html#calculator" class="mob-calc">Рассчитать смету</a>
+</div>
+
 <body>
 
 <header>
@@ -142,6 +147,7 @@
     <nav class="nav-links">
       <a href="#calculator">Калькулятор</a>
       <a href="price.html">Прайс-лист 2026</a>
+      <a href="portfolio.html">Наши работы</a>
       <a href="standards.html">Стандарты и акты</a>
       <a href="requisites.html">Реквизиты</a>
     </nav>
@@ -164,7 +170,7 @@
         </p>
         <div class="hero-actions">
           <a href="#calculator" class="btn btn-primary">Рассчитать стоимость</a>
-          <a href="price.html" class="btn btn-outline">Открыть прайс-лист ALTRON →</a>
+          <a href="portfolio.html" class="btn btn-outline">Смотреть наши работы →</a>
         </div>
         <div class="trust-grid">
           <div class="trust-card">
@@ -182,7 +188,7 @@
         </div>
       </div>
 
-      <!-- РОДНАЯ ТЁМНАЯ ФОРМА ЗАЯВКИ -->
+      <!-- ФОРМА ЗАЯВКИ -->
       <div class="card">
         <h3>Бесплатный аудит проекта и расчет сметы</h3>
         <p>Оставьте контакты и адрес объекта — подготовим локальный сметный расчет с фиксированными расценками.</p>
@@ -213,8 +219,6 @@
       </div>
     </div>
   </section>
-
-  <!-- КАЛЬКУЛЯТОР -->
    <!-- КАЛЬКУЛЯТОР -->
   <section id="calculator">
     <div class="container">
