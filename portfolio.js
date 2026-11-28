@@ -55,7 +55,8 @@ function renderCards() {
   PROJECTS.forEach(function (proj) {
     var card = document.createElement('article');
     card.className = 'jk-card';
-    var coverSrc = proj.photos && proj.photos.length ? proj.photos[0].src : '';
+   var coverSrc = proj.photos && proj.photos.length ? proj.photos[0].src : '';
+
 
     card.innerHTML =
       '<div class="jk-cover">' +
