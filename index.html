@@ -129,8 +129,86 @@
     @media (max-width: 860px) {
       .hero-grid, .calc-grid, .footer-grid, .trust-grid { grid-template-columns: 1fr; }
     }
+        /* ГОТОВЫЕ СМЕТЫ ПОД КЛЮЧ */
+    .packages-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 22px; }
+    .pkg-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 26px; display: flex; flex-direction: column; justify-content: space-between;
+      transition: 0.2s;
+    }
+    .pkg-card.featured { border-color: var(--accent); background: linear-gradient(180deg, var(--surface-light) 0%, var(--surface) 100%); }
+    .pkg-tag {
+      display: inline-block; font-size: 12px; font-weight: 700; color: var(--accent);
+      background: rgba(245, 158, 11, 0.12); padding: 4px 10px; border-radius: 999px; margin-bottom: 12px;
+    }
+    .pkg-card h3 { font-size: 21px; margin-bottom: 6px; }
+    .pkg-price { font-size: 28px; font-weight: 800; color: var(--accent); margin: 10px 0 16px; }
+    .pkg-list { list-style: none; display: grid; gap: 9px; margin-bottom: 22px; font-size: 14px; color: var(--muted); }
+    .pkg-list li { padding-left: 18px; position: relative; }
+    .pkg-list li::before { content: "✓"; position: absolute; left: 0; color: #22c55e; font-weight: 700; }
+    /* ВИТРИНА ОБЪЕКТОВ НА ГЛАВНОЙ */
+    .home-jk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 22px; margin-bottom: 24px; }
+    .home-jk-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; overflow: hidden; cursor: pointer; transition: 0.25s;
+      display: flex; flex-direction: column;
+    }
+    .home-jk-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .home-jk-cover { position: relative; height: 220px; background: var(--surface-light); overflow: hidden; }
+    .home-jk-cover img { width: 100%; height: 100%; object-fit: cover; transition: 0.35s; }
+    .home-jk-card:hover .home-jk-cover img { transform: scale(1.04); }
+    .home-jk-badge {
+      position: absolute; bottom: 10px; right: 10px;
+      background: rgba(11, 17, 32, 0.88); color: var(--accent);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    }
+    .home-jk-body { padding: 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .home-jk-loc { color: var(--accent); font-size: 12px; font-weight: 700; text-transform: uppercase; margin-bottom: 6px; }
+    .home-jk-body h3 { font-size: 19px; margin-bottom: 8px; }
+    .home-jk-body p { color: var(--muted); font-size: 14px; margin-bottom: 14px; }
+        /* ЧАСТЫЕ ВОПРОСЫ (FAQ) И ГЕОГРАФИЯ ВЫЕЗДА */
+    .faq-list { display: grid; gap: 12px; margin-bottom: 36px; }
+    .faq-item {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 18px 22px;
+    }
+    .faq-item summary {
+      font-weight: 700; font-size: 16px; color: var(--text);
+      cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after { content: "+"; color: var(--accent); font-size: 22px; font-weight: 700; }
+    .faq-item[open] summary::after { content: "−"; }
+    .faq-item p { margin-top: 12px; color: var(--muted); font-size: 14.5px; line-height: 1.6; border-top: 1px solid var(--border); padding-top: 12px; }
+
+    .geo-box {
+      background: var(--surface-light); border: 1px solid var(--border);
+      border-radius: 14px; padding: 24px;
+    }
+    .geo-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .geo-tag {
+      background: var(--bg); border: 1px solid var(--border); color: var(--text);
+      padding: 6px 12px; border-radius: 999px; font-size: 13px;
+    }
+    .geo-tag.highlight { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+
+
   </style>
   <link rel="stylesheet" href="mobile.css">
+    <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HomeAndConstructionBusiness",
+    "name": "ALTRON — Инженерные системы",
+    "url": "https://altron-msk.pro",
+    "telephone": "+7-919-769-54-03",
+    "email": "ALTRON.MSK@yandex.ru",
+    "areaServed": ["Москва", "Мытищи", "Королёв", "Пушкино", "Московская область"],
+    "priceRange": "₽₽"
+  }
+  </script>
+
 
 </head>
 <script src="main.js?v=2"></script>
@@ -156,6 +234,7 @@
     </div>
   </div>
 </header>
+ 
 
 <main>
   <!-- ПЕРВЫЙ ЭКРАН -->
@@ -219,6 +298,82 @@
       </div>
     </div>
   </section>
+    <!-- ВИТРИНА ВЫПОЛНЕННЫХ ЖК НА ГЛАВНОЙ -->
+  <section id="home-portfolio">
+    <div class="container">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:14px; margin-bottom:28px;">
+        <div>
+          <h2>Выполненные работы в ЖК Москвы и МО</h2>
+          <p class="section-desc" style="margin-bottom:0;">Нажмите на карточку жилого комплекса, чтобы открыть фотоотчет электрощита, трасс по потолку и узлов ввода.</p>
+        </div>
+        <a href="portfolio.html" class="btn btn-outline">Все объекты портфолио →</a>
+      </div>
+
+      <div class="home-jk-grid">
+        <article class="home-jk-card" data-folder="img/level/" data-title="ЖК «Level» — Объект № 1" data-loc="Москва">
+          <div class="home-jk-cover">
+            <img src="img/level/1.jpg" alt="ЖК Level Объект 1">
+            <span class="home-jk-badge">📷 4 фото</span>
+          </div>
+          <div class="home-jk-body">
+            <div>
+              <div class="home-jk-loc">Москва</div>
+              <h3>ЖК «Level» — Объект № 1</h3>
+              <p>Силовая и слаботочная электрика, сборка щита с маркировкой и прокладка трасс по потолку.</p>
+            </div>
+            <span style="color:var(--accent); font-size:13.5px; font-weight:700;">Смотреть фотоотчет →</span>
+          </div>
+        </article>
+
+        <article class="home-jk-card" data-folder="img/level2/" data-title="ЖК «Level» — Объект № 2" data-loc="Москва">
+          <div class="home-jk-cover">
+            <img src="img/level2/1.jpg" alt="ЖК Level Объект 2">
+            <span class="home-jk-badge">📷 4 фото</span>
+          </div>
+          <div class="home-jk-body">
+            <div>
+              <div class="home-jk-loc">Москва</div>
+              <h3>ЖК «Level» — Объект № 2</h3>
+              <p>Инженерная электрика, узел ввода водоснабжения с защитой от протечек и коллекторная разводка.</p>
+            </div>
+            <span style="color:var(--accent); font-size:13.5px; font-weight:700;">Смотреть фотоотчет →</span>
+          </div>
+        </article>
+
+        <article class="home-jk-card" data-folder="img/misino/" data-title="ЖК «Митино» — Монтаж под ключ" data-loc="Москва • Митино">
+          <div class="home-jk-cover">
+            <img src="img/misino/1.jpg" alt="ЖК Митино">
+            <span class="home-jk-badge">📷 4 фото</span>
+          </div>
+          <div class="home-jk-body">
+            <div>
+              <div class="home-jk-loc">Москва • Митино</div>
+              <h3>ЖК «Митино» — Монтаж под ключ</h3>
+              <p>Бескоробочная разводка кабеля, сборка щита, коллекторный узел воды и лучевое отопление.</p>
+            </div>
+            <span style="color:var(--accent); font-size:13.5px; font-weight:700;">Смотреть фотоотчет →</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- МОДАЛЬНОЕ ОКНО ГАЛЕРЕИ НА ГЛАВНОЙ -->
+  <div id="home-jk-modal" style="display:none; position:fixed; inset:0; background:rgba(7,11,20,0.93); z-index:999; align-items:center; justify-content:center; padding:16px;">
+    <div style="background:var(--surface); border:1px solid var(--accent); border-radius:16px; max-width:900px; width:100%; padding:24px; position:relative;">
+      <button type="button" id="hjk-close" style="position:absolute; top:12px; right:16px; background:none; border:none; color:var(--muted); font-size:30px; cursor:pointer; line-height:1;">×</button>
+      <div id="hjk-loc" style="color:var(--accent); font-size:12px; font-weight:700; text-transform:uppercase; margin-bottom:4px;"></div>
+      <h3 id="hjk-title" style="font-size:22px; margin-bottom:4px;"></h3>
+      <p id="hjk-cap" style="color:var(--accent); font-size:13.5px; margin-bottom:14px;"></p>
+
+      <div style="position:relative; background:#070b14; border:1px solid var(--border); border-radius:12px; height:400px; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+        <button type="button" id="hjk-prev" style="position:absolute; left:12px; top:50%; transform:translateY(-50%); background:rgba(11,17,32,0.85); color:#fff; border:1px solid var(--border); width:40px; height:40px; border-radius:50%; font-size:20px; cursor:pointer;">‹</button>
+        <img id="hjk-img" src="" alt="" style="max-width:100%; max-height:100%; object-fit:contain;">
+        <button type="button" id="hjk-next" style="position:absolute; right:12px; top:50%; transform:translateY(-50%); background:rgba(11,17,32,0.85); color:#fff; border:1px solid var(--border); width:40px; height:40px; border-radius:50%; font-size:20px; cursor:pointer;">›</button>
+      </div>
+    </div>
+  </div>
+
    <!-- КАЛЬКУЛЯТОР -->
   <section id="calculator">
     <div class="container">
@@ -266,3 +421,110 @@
       </div>
     </div>
   </section>
+   
+  <!-- ГОТОВЫЕ СМЕТЫ ПОД КЛЮЧ -->
+  <section id="packages">
+    <div class="container">
+      <h2>Типовые сметы под ключ (Электрика + Сантехника)</h2>
+      <p class="section-desc">Ориентировочная стоимость монтажных работ (Без НДС, УСН) для квартир в новостройках Москвы и МО. Точный расчёт фиксируется в локальной смете.</p>
+
+      <div class="packages-grid">
+        <div class="pkg-card">
+          <div>
+            <span class="pkg-tag">1-комнатная / Евро-2 • ~40 м²</span>
+            <h3>Базовый инженерный комплекс</h3>
+            <div class="pkg-price">от 225 000 ₽</div>
+            <ul class="pkg-list">
+              <li>Сборка силового электрощита на 24–36 модулей (реле напряжения, УЗО)</li>
+              <li>До 35 электроточек (розетки, выключатели, свет, выводы на технику)</li>
+              <li>Узел ввода ХВС/ГВС с фильтрами 100 мкм и редукторами давления</li>
+              <li>Коллекторная разводка на 1 санузел + кухня (трубы PEX-a)</li>
+              <li>Опрессовка системы и сдача скрытых работ по официальным актам</li>
+            </ul>
+          </div>
+          <button type="button" class="btn btn-outline pkg-select-btn" data-pkg="1-комн. квартира (~40 м²) — ориентир от 225 000 ₽" style="width:100%;">Зафиксировать расчет</button>
+        </div>
+
+        <div class="pkg-card featured">
+          <div>
+            <span class="pkg-tag">Популярный выбор • 2-комнатная • ~65 м²</span>
+            <h3>Оптимальный комплекс под ключ</h3>
+            <div class="pkg-price">от 350 000 ₽</div>
+            <ul class="pkg-list">
+              <li>Силовой и слаботочный щит на 36–48 модулей + мастер-выключатель</li>
+              <li>До 55 электроточек, проходные выключатели, линии под LED-подсветку</li>
+              <li>Узел ввода с системой защиты от протечек (электроприводы)</li>
+              <li>Разводка водоснабжения, канализации и инсталляции (1–2 санузла)</li>
+              <li>Лучевая разводка отопления до 4 радиаторов + фотоотчет трасс</li>
+            </ul>
+          </div>
+          <button type="button" class="btn btn-primary pkg-select-btn" data-pkg="2-комнатная квартира (~65 м²) — ориентир от 350 000 ₽" style="width:100%;">Зафиксировать расчет</button>
+        </div>
+
+        <div class="pkg-card">
+          <div>
+            <span class="pkg-tag">3-комнатная / Коттедж • ~85+ м²</span>
+            <h3>Расширенный инженерный проект</h3>
+            <div class="pkg-price">от 475 000 ₽</div>
+            <ul class="pkg-list">
+              <li>Щитовая на 54–72 модуля с отдельным боксом для блоков питания LED</li>
+              <li>От 75 электроточек, слаботочка (интернет/ТВ) во все комнаты</li>
+              <li>Узел ввода на 2 полноценных санузла + проточный водонагреватель</li>
+              <li>Коллекторный узел отопления на 5+ радиаторов с выводом из стены</li>
+              <li>Полный пакет исполнительных схем, актов испытаний и гарантия 24 мес.</li>
+            </ul>
+          </div>
+          <button type="button" class="btn btn-outline pkg-select-btn" data-pkg="3-комнатная квартира (~85 м²) — ориентир от 475 000 ₽" style="width:100%;">Зафиксировать расчет</button>
+        </div>
+      </div>
+    </div>
+  </section>
+    <!-- ЧАСТЫЕ ВОПРОСЫ И ГЕОГРАФИЯ ВЫЕЗДА -->
+  <section id="faq">
+    <div class="container">
+      <h2>Частые вопросы перед началом работ</h2>
+      <p class="section-desc">Коротко отвечаем на главные вопросы по договору, материалам и порядку оплаты.</p>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Нужен ли готовый дизайн-проект или можно разметить точки на объекте?</summary>
+          <p>Если дизайн-проекта нет — выезжаем на объект, вместе с вами проходим по комнатам, отмечаем расположение мебели, розеток, выключателей, сантехники и составляем рабочую схему с точной локальной сметой.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Кто закупает черновые материалы (кабель, автоматику, трубы, коллекторы)?</summary>
+          <p>Мы полностью берём на себя комплектацию объекта: составляем ведомость материалов, закупаем сертифицированный кабель ГОСТ, автоматику и трубы PEX у проверенных поставщиков со скидками и предоставляем все чеки. Материалы оплачиваются отдельно от работ по факту поставки.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Как фиксируется стоимость и как проходит оплата?</summary>
+          <p>Перед стартом заключаем официальный договор подряда с ИП Ливинтир Иван (УСН, без НДС) и прикладываем локальную смету с фиксированными расценками. Оплата разбивается на понятные этапы: аванс на старт работ и окончательный расчёт после опрессовки, прозвонки линий и подписания актов.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Соблюдаете ли вы режим тишины и правила управляющей компании ЖК?</summary>
+          <p>Да, строго соблюдаем закон о тишине и внутренний регламент вашего ЖК. Штробление и перфорацию выполняем только в разрешённые часы с использованием строительного пылесоса, оставляя после себя чистый объект.</p>
+        </details>
+      </div>
+
+      <div class="geo-box">
+        <strong style="font-size:17px; color:var(--accent); display:block; margin-bottom:6px;">География выезда инженера ALTRON</strong>
+        <p style="color:var(--muted); font-size:14px;">Выполняем электромонтажные, сантехнические работы и монтаж отопления в новостройках и частных домах по всей Москве и Московской области:</p>
+        <div class="geo-tags">
+          <span class="geo-tag highlight">Москва (все округа и Новая Москва)</span>
+          <span class="geo-tag highlight">Мытищи</span>
+          <span class="geo-tag highlight">Королёв</span>
+          <span class="geo-tag highlight">Пушкино</span>
+          <span class="geo-tag">Балашиха</span>
+          <span class="geo-tag">Химки</span>
+          <span class="geo-tag">Красногорск</span>
+          <span class="geo-tag">Одинцово</span>
+          <span class="geo-tag">Люберцы</span>
+          <span class="geo-tag">Реутов</span>
+          <span class="geo-tag">Щёлково</span>
+          <span class="geo-tag">Ивантеевка</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
