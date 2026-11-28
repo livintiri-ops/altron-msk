@@ -1,5 +1,3 @@
-var WHATSAPP_PHONE = '79197695403';
-
 var RATES = {
   electroPerSqm: 2800,
   plumbingPerSqm: 2200,
@@ -10,11 +8,6 @@ var currentTotal = 325000;
 
 function formatRub(num) {
   return String(num).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
-}
-
-function openWhatsApp(messageText) {
-  var url = 'https://whatsapp.com' + WHATSAPP_PHONE + '&text=' + encodeURIComponent(messageText);
-  window.open(url, '_blank');
 }
 
 function recalculate() {
@@ -49,42 +42,30 @@ document.addEventListener('change', function (e) {
   if (e.target.id === 'calc-type' || e.target.id === 'calc-area' || e.target.id === 'calc-wet') recalculate();
 });
 
-// Верхняя форма заявки -> WhatsApp
-document.addEventListener('submit', function (e) {
-  if (e.target.id === 'lead-form') {
-    e.preventDefault();
-    var nameVal = document.getElementById('lead-name') ? document.getElementById('lead-name').value.trim() : '';
-    var phoneVal = document.getElementById('lead-phone') ? document.getElementById('lead-phone').value.trim() : '';
-    var addrVal = document.getElementById('lead-address') ? document.getElementById('lead-address').value.trim() : '';
-    var workVal = document.getElementById('lead-work') ? document.getElementById('lead-work').value : '';
-
-    var msg = 'Здравствуйте! Заявка с сайта ALTRON:\n' +
-      '• Имя: ' + nameVal + '\n' +
-      '• Телефон: ' + phoneVal + '\n' +
-      '• Объект / ЖК: ' + addrVal + '\n' +
-      '• Интересуют работы: ' + workVal;
-
-    openWhatsApp(msg);
-  }
-});
-
-// Кнопка калькулятора -> WhatsApp + плавный скролл по меню
 document.addEventListener('click', function (e) {
-  if (e.target.closest('#send-calc-wa')) {
+  // Открытие окна с Яндекс Формой из калькулятора
+  if (e.target.closest('#open-calc-yaform')) {
     recalculate();
+    var modal = document.getElementById('calc-ya-modal');
+    var summaryEl = document.getElementById('calc-modal-summary');
     var calcType = document.getElementById('calc-type');
     var calcArea = document.getElementById('calc-area');
     var calcWet = document.getElementById('calc-wet');
-    var typeText = calcType ? calcType.options[calcType.selectedIndex].text : '';
 
-    var msg = 'Здравствуйте! Предварительный расчет с калькулятора ALTRON:\n' +
-      '• Работы: ' + typeText + '\n' +
-      '• Площадь: ' + (calcArea ? calcArea.value : 0) + ' м², санузлов: ' + (calcWet ? calcWet.value : 0) + '\n' +
-      '• Предварительная смета: ' + formatRub(currentTotal) + ' (Без НДС)';
-
-    openWhatsApp(msg);
+    if (summaryEl && calcType) {
+      var typeText = calcType.options[calcType.selectedIndex].text;
+      summaryEl.textContent = 'Ваш расчет: ' + typeText + ' • ' + (calcArea ? calcArea.value : 0) + ' м² • Санузлов: ' + (calcWet ? calcWet.value : 0) + ' • Предварительно: ' + formatRub(currentTotal);
+    }
+    if (modal) modal.style.display = 'flex';
   }
 
+  // Закрытие окна
+  var modal = document.getElementById('calc-ya-modal');
+  if (e.target.closest('#close-calc-yaform') || (modal && e.target === modal)) {
+    if (modal) modal.style.display = 'none';
+  }
+
+  // Плавный скролл по якорям
   var link = e.target.closest('a[href^="#"]');
   if (link) {
     var targetId = link.getAttribute('href');
