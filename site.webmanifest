@@ -1,0 +1,11 @@
+{
+  "name": "ALTRON",
+  "short_name": "ALTRON",
+  "icons": [
+    { "src": "/icon-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "/icon-512.png", "type": "image/png", "sizes": "512x512" }
+  ],
+  "theme_color": "#091020",
+  "background_color": "#091020",
+  "display": "standalone"
+}
