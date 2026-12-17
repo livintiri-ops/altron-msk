@@ -67,7 +67,7 @@ function sendToGoogle(payload, btn, statusEl, onDone) {
       if (statusEl) {
         statusEl.style.display = 'block';
         statusEl.style.color = '#ef4444';
-        statusEl.textContent = 'Ошибка сети. Позвоните: +7 (919) 769-54-03';
+        statusEl.textContent = 'Ошибка сети. Позвоните: +7 (993) 259-54-03';
       }
     })
     .finally(function () {
